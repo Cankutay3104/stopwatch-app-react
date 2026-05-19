@@ -1,73 +1,79 @@
-# React + TypeScript + Vite
+# React + TypeScript Stopwatch Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A highly accurate, performance-optimized Stopwatch application built using **React (Functional Components)** and **TypeScript**. This project serves as a practical implementation of fundamental React hooks (`useState`, `useEffect`, `useRef`) paired with strict compile-time type-safety.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+# React + TypeScript Stopwatch Application
 
-## React Compiler
+### 🔗 [Live Production Link](https://stopwatch-app-react.vercel.app/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+A highly accurate, performance-optimized Stopwatch application built using **React (Functional Components)** and **TypeScript**...
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🚀 Key Features & Engineering Patterns
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Zero-Leak Lifecycle Management:** Utilizes a dedicated cleanup phase inside a `useEffect` hook to explicitly wipe underlying DOM intervals on unmount or pause toggles, protecting the browser thread from memory leaks.
+- **Persistent Reference Storage (`useRef`):** Leverages references to store active interval IDs and precise start timestamps across renders without causing expensive UI thrashing or unnecessary component re-renders.
+- **Time Delta Arithmetic:** Calculates elapsed time dynamically using current system millisecond snapshots (`Date.now()`) minus historical benchmarks rather than relying on unreliable interval counters.
+- **Strict Type Definitions:** Engineered with 100% type safety, utilizing union types, explicit function return signatures (`: string`, `: void`), and explicit hook generics.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🛠️ Tech Stack & Configurations
+
+- **Frontend Library:** React 18+ (Functional Components)
+- **Language:** TypeScript (Strict Mode)
+- **Build Tool / Dev Server:** Vite
+- **Strict Module Parsing:** Configured to respect `verbatimModuleSyntax` for safe tree-shaking and compilation compilation optimization.
+
+---
+
+## 📂 Core Component Architecture
+
+### Implementation Snippet (`Stopwatch.tsx`)
+
+The stopwatch calculations split absolute elapsed milliseconds down into precise human-readable hours, minutes, seconds, and centiseconds via custom string padding functions:
+
+```typescript
+function formatTime(): string {
+    let hours: number | string = Math.floor(elapsedTime / (1000 * 60 * 60));
+    let minutes: number | string = Math.floor((elapsedTime / (1000 * 60)) % 60);
+    let seconds: number | string = Math.floor((elapsedTime / 1000) % 60);
+    let milliseconds: number | string = Math.floor((elapsedTime % 1000) / 10);
+
+    hours = String(hours).padStart(2, "0");
+    minutes = String(minutes).padStart(2, "0");
+    seconds = String(seconds).padStart(2, "0");
+    milliseconds = String(milliseconds).padStart(2, "0");
+
+    return `${hours}:${minutes}:${seconds}.${milliseconds}`;
+}
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 💻 Local Development Setup
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+To run this project locally, ensure you have Node.js installed on your system, then follow these steps:
+
+    Clone or move into the workspace subfolder:
+    ```Bash
+    cd stopwatch-app
+    ```
+
+    Install project dependencies:
+    ```Bash
+    npm install
+    ```
+
+    Start the local development server:
+    ```Bash
+    npm run dev
+    ```
+
+    Open the application:
+    The terminal will provide a local address (typically http://localhost:5173/). If automated opening is supported, append --open to your execution string.
+
+---
